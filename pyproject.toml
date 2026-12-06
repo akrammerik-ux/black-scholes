@@ -1,0 +1,33 @@
+[project]
+name = "bsmodel"
+version = "0.1.0"
+description = "Black-Scholes from scratch: risk-neutral simulation, PDE check, pricing, Greeks, delta hedging and implied volatility surfaces on real option data."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "yfinance>=0.2.50",
+]
+
+[dependency-groups]
+dev = [
+    "jupyter>=1.1",
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.8,<1"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
